@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .hero-section {
+        position: relative;
+        background: url("{{ url_for('static', filename='images/' ~ image_filename) }}") center center/cover no-repeat;
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0; left: 0;
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-section .container, 
+    .hero-section .container-fluid {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+</style>
+
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container-fluid">
+        <div class="text-white" style="background-color: rgba(0,0,0,0.5); padding: 30px; border-radius: 5px;">
+            <h2 class="mb-3">Welcome to Harbor-UI project</h2>
+            <h3 class="mb-3">
+                Harbor سامانه‌ی برخط مخازن عمومی
+            </h3>
+            <p>
+                The 
+                <a href="https://gitlab.homayouni.info/homayouni/harbor-ui" class="text-info fw-bold" target="_blank">Harbor‑UI project</a> 
+                is a frontend for public Harbor container registry projects, allowing you to view all public projects and search within them.
+            </p>
+            
+        </div>
+        <div>
+            <p></p>
+        </div>
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <a href="{{ harbor_url }}" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Login to Harbor
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4 gap-3">
+                <i class="bi bi-folder2-open me-2"></i> View Repositories
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

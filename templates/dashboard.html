@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}Harbor-UI{% endblock %}
+{% block content %}
+
+<body class="bg-light">
+    <div class="container py-4">
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-sm mb-3">&larr; Back</a>
+
+        {% else %}
+            {% if projects and projects|length > 0 %}
+            <form class="mb-4 text-center" method="get" action="dashboard/search">
+                <div class="input-group justify-content-center" style="max-width: 500px; margin:auto;">
+                    <input required type="text" name="q" class="form-control" placeholder="Search by repository or tag...">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </form>
+            {% endif %}
+        {% endif %}
+
+    <div class="row">
+        {% if not projects or projects|length == 0 %}
+        <div class="alert alert-danger">No repositories found.</div>
+        {% else %}
+        {% for project in projects %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ project.name }}</h5>
+                    <p class="card-text text-muted">
+                        ID: {{ project.id }}<br>
+                        Public: {{ project.public }}
+                    </p>
+                    <a href="{{ url_for('project_detail', name=project.name) }}" class="btn btn-primary btn-sm">
+                        View Repositories
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+        {% endif %}
+        </div>
+    </div>
+</body>
+{% endblock %}
+

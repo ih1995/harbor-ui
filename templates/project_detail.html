@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Harbor-UI{% endblock %}
+{% block content %}
+
+<body class="bg-light">
+    <div class="container py-4">
+        <h2 class="mb-4">Repositories in {{ project_name }}</h2>
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <div class="list-group">
+            {% for repo in repos %}
+            <div class="list-group-item">
+                <strong>{{ repo.repo }}</strong><br>
+                <small>Pull count: {{ repo.pull_count }} | Artifacts: {{ repo.artifact_count }}</small>
+                {% if repo.tags %}
+                    <ul class="mt-2">
+                        {% for t in repo.tags %}
+                            <li class="text-monospace">
+                                <code>docker pull {{ harbor_host }}/{{ repo.repo }}:{{ t }}</code>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No tags found.</p>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="alert alert-danger">No repositories found.</div>
+            {% endfor %}
+        </div>
+        <br>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-sm mb-3">&larr; Back</a>
+    </div>
+</body>
+{% endblock %}
